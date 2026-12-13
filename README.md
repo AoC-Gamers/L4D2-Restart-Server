@@ -5,10 +5,38 @@ se conecta durante los cinco segundos de gracia, se cancela el reinicio
 automático. Al confirmar el cierre, los plugins pueden solicitar tiempo para
 terminar escrituras pendientes.
 
+## Requisitos del servidor
+
+- Servidor dedicado de Left 4 Dead 2 con [Metamod:Source](https://www.metamodsource.net/)
+  y [SourceMod](https://www.sourcemod.net/). El plugin se compila con SourceMod
+  1.12.0.7255.
+- **Regex**, extensión incluida en SourceMod, para identificar Accelerator.
+- **[SteamWorks de AoC-Gamers](https://github.com/AoC-Gamers/SteamWorks)**,
+  extensión requerida para recibir las solicitudes de reinicio de Steam.
+  Instala el paquete de [Latest](https://github.com/AoC-Gamers/SteamWorks/releases/tag/channel/latest)
+  o [Develop](https://github.com/AoC-Gamers/SteamWorks/releases/tag/channel/develop)
+  correspondiente al servidor. Sigue la [guía de SteamWorks](https://github.com/AoC-Gamers/SteamWorks/blob/main/docs/installation/README.md).
+  El ZIP de Restart Server no incluye esta extensión.
+
+Comprueba con `sm exts list` que Regex y SteamWorks estén cargadas.
+Para ejecutar el plugin basta con los binarios de las extensiones. El SDK
+de Steamworks solo se necesita si compilas la propia extensión SteamWorks.
+
+### Integraciones opcionales
+
+| Componente | Función |
+| --- | --- |
+| Left 4 DHooks | Permite consultar y liberar la reserva de lobby del último jugador. |
+| L4D2 ChangeLevel | Recarga el mapa tras liberar la reserva. Si falta, se usa `ForceChangeLevel`. |
+| Confogl | Permite evaluar un reinicio al terminar el modo competitivo. |
+| L4D2 Hibernation Manager | Permite aplazar la hibernación durante operaciones pendientes. Sin la extensión, el plugin mantiene el servidor despierto. |
+| Accelerator | Si está cargado, el plugin puede descargarlo antes de la parada. |
+
 ## Instalación
 
-1. Prepara SourceMod con Regex y SteamWorks. Descarga el ZIP de
-   [Develop](https://github.com/AoC-Gamers/L4D2-Restart-Server/releases/tag/channel/develop).
+1. Con el servidor detenido, instala los requisitos y descarga el ZIP de
+   [Latest](https://github.com/AoC-Gamers/L4D2-Restart-Server/releases/tag/channel/latest)
+   o [Develop](https://github.com/AoC-Gamers/L4D2-Restart-Server/releases/tag/channel/develop).
 2. Copia el árbol `addons/` sobre `left4dead2/`. Conserva una única copia de
    `addons/sourcemod/plugins/custom/l4d2_restart_sv.smx`.
 3. Arranca el servidor en una ventana de mantenimiento. Comprueba la carga con
@@ -32,7 +60,12 @@ pueda volver a iniciar el proceso.
 
 La API se encuentra en `addons/sourcemod/scripting/include/l4d2_restart_sv.inc`.
 El comando de administración `sm_restartsv_changing` muestra la espera por cambio
-de mapa. Para compilar en Linux con Python 3.12, GNU Make y C++17, ejecuta
+de mapa.
+
+## Compilación desde fuentes
+
+En Linux x86-64 con Python 3.12, GNU Make y un compilador C++17 para las
+pruebas, ejecuta
 `make deps-smx && make build-smx && make release`.
 
 [Documentación técnica](https://github.com/AoC-Gamers/L4D2-Restart-Server/tree/develop/docs)
