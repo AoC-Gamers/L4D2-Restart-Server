@@ -19,7 +19,7 @@ no incluye estas dependencias.
 | --- | --- | --- |
 | [Confogl](https://github.com/SirPlease/L4D2-Competitive-Rework) | 2.5.0 | Permite evaluar un reinicio al terminar el modo competitivo. |
 | [L4D2 ChangeLevel](https://github.com/LuxLuma/Left-4-fix) | 1.2.1 | Recarga el mapa tras liberar la reserva. Si falta, se usa `ForceChangeLevel`. |
-| [L4D2 Hibernation Manager](https://github.com/AoC-Gamers/L4D2-Hibernation-Manager) (privado) | 0.1.0 | Consulta el estado de hibernación y permite aplazarla. |
+| [L4D2 Hibernation Manager](https://github.com/AoC-Gamers/L4D2-Hibernation-Manager) | 0.1.0 | Consulta el estado de hibernación y permite aplazarla. |
 | [Accelerator](https://github.com/asherkin/accelerator) | Sin versión fijada | Restart Server puede descargar la extensión antes del cierre. |
 
 ## Procedencia de las interfaces
