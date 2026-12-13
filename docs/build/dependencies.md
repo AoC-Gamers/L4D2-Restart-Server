@@ -1,20 +1,37 @@
 # Dependencias de Restart Server 2.14
 
-[El lock](../../scripts/deps/dependencies.lock.json) registra las URL, revisiones
-y SHA-256 de cada descarga. Todos los proveedores son externos al instalador.
+Las versiones de referencia corresponden a los proveedores de las interfaces.
+El [lock de compilación](../../scripts/deps/dependencies.lock.json) conserva las
+revisiones exactas y los SHA-256 de las descargas. El ZIP de Restart Server
+no incluye estas dependencias.
 
-| Componente | Selección de compilación | Uso en el servidor |
+## Requisitos del servidor
+
+| Componente | Versión de referencia | Uso |
 | --- | --- | --- |
-| SourceMod | AlliedModders 1.12.0.7255, spcomp64 | SourceMod, Regex, SDKHooks y SDKTools |
-| SteamWorks | AoC-Gamers/SteamWorks, 6a427c8 | Extensión requerida por su include, aviso de actualización |
-| Left 4 DHooks | SirPlease/L4D2-Competitive-Rework, f8df6a1 | Obligatorio para cargar el plugin y gestionar reservas |
-| Confogl | SirPlease/L4D2-Competitive-Rework, f8df6a1 | Opcional para el fin de modo |
-| ChangeLevel | AoC-Gamers/L4D2-Mission-Manager, a3b4e92 | Opcional, con ForceChangeLevel como alternativa |
-| L4D2 Hibernation Manager | Declaraciones mínimas locales de la API opcional | Consulta de estado y veto |
-| Accelerator | Sin include | Si está cargado, puede descargarse antes del cierre |
+| [SourceMod](https://github.com/alliedmodders/sourcemod) | 1.12.0.7255 | Compilación con `spcomp64` y ejecución con Regex, SDKHooks y SDKTools. |
+| [SteamWorks](https://github.com/AoC-Gamers/SteamWorks) | 1.2.4 | Recibe las solicitudes de reinicio de Steam. |
+| [Left 4 DHooks](https://github.com/SilvDev/Left4DHooks) | 1.166 | Consulta y libera las reservas de lobby. Se requiere para cargar Restart Server. |
 
-Las revisiones identifican las interfaces de compilación. Las versiones mínimas
-de ejecución no se han verificado. Para actualizar una interfaz, contrasta
-procedencia, avisos y hashes con su proveedor, cambia el lock y vuelve a ejecutar
-las fases de Make con caché nueva. Conserva la compatibilidad de las firmas
-del proveedor de hibernación. Consulta NOTICES.md para las atribuciones.
+## Integraciones opcionales
+
+| Componente | Versión de referencia | Uso |
+| --- | --- | --- |
+| [Confogl](https://github.com/SirPlease/L4D2-Competitive-Rework) | 2.5.0 | Permite evaluar un reinicio al terminar el modo competitivo. |
+| [L4D2 ChangeLevel](https://github.com/LuxLuma/Left-4-fix) | 1.2.1 | Recarga el mapa tras liberar la reserva. Si falta, se usa `ForceChangeLevel`. |
+| [L4D2 Hibernation Manager](https://github.com/AoC-Gamers/L4D2-Hibernation-Manager) (privado) | 0.1.0 | Consulta el estado de hibernación y permite aplazarla. |
+| [Accelerator](https://github.com/asherkin/accelerator) | Sin versión fijada | Restart Server puede descargar la extensión antes del cierre. |
+
+## Procedencia de las interfaces
+
+- [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework)
+  proporciona los includes de Left 4 DHooks y Confogl.
+- [L4D2 Mission Manager](https://github.com/AoC-Gamers/L4D2-Mission-Manager)
+  2.0.0 proporciona una copia de `l4d2_changelevel.inc` de LuxLuma.
+- La [interfaz local de hibernación](../../addons/sourcemod/scripting/include/l4d2_hibernation.inc)
+  declara únicamente las funciones que usa Restart Server. Accelerator se
+  detecta en ejecución sin un include.
+
+Las versiones mínimas compatibles no se han verificado. Al actualizar una
+interfaz, revisa los [avisos](../../NOTICES.md), contrasta los hashes con el
+proveedor, actualiza el lock y repite la [compilación](README.md) con caché nueva.
