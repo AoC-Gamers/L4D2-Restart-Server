@@ -1,0 +1,7 @@
+{
+  "slug": "l4d2-restart-server",
+  "source": "addons/sourcemod/scripting/l4d2_restart_sv.sp",
+  "api": "addons/sourcemod/scripting/include/l4d2_restart_sv.inc",
+  "plugin": "addons/sourcemod/plugins/custom/l4d2_restart_sv.smx",
+  "documents": ["README.md", "LICENSE", "NOTICES.md"]
+}

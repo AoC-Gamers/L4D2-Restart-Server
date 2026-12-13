@@ -1,0 +1,19 @@
+# Editors and Python caches
+/.vscode/
+/.idea/
+__pycache__/
+*.pyc
+
+# Dependencies, build outputs and temporary directories
+/.deps/
+/.build/
+/.build-*.log
+/dist/
+/.tmp/
+/tmp/
+
+# Legacy local build directories
+/deps/
+/build/
+/build-linux/
+/build-windows/

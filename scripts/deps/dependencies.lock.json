@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sourcemod": {
+    "linux": {
+      "url": "https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7255/sourcemod-1.12.0-git7255-linux.tar.gz",
+      "sha256": "02be752ddc25d344a379800df9395a2847ab85b71acea9167fdca8163010d5b9"
+    },
+    "version": "1.12.0.7255"
+  },
+  "includes": {
+    "confogl.inc": {
+      "url": "https://raw.githubusercontent.com/SirPlease/L4D2-Competitive-Rework/f8df6a1338ca9f11535284a7a1da312266d032ba/addons/sourcemod/scripting/include/confogl.inc",
+      "sha256": "e5880576ad9b3d55d59f1ee37503dd282c668934c41720afc96b00832a595dac"
+    },
+    "left4dhooks.inc": {
+      "url": "https://raw.githubusercontent.com/SirPlease/L4D2-Competitive-Rework/f8df6a1338ca9f11535284a7a1da312266d032ba/addons/sourcemod/scripting/include/left4dhooks.inc",
+      "sha256": "11efa265bea2cdb459acbd5520f31d401294f3b9e6b0f1b7c7bbd8418525cffe"
+    },
+    "left4dhooks_anim.inc": {
+      "url": "https://raw.githubusercontent.com/SirPlease/L4D2-Competitive-Rework/f8df6a1338ca9f11535284a7a1da312266d032ba/addons/sourcemod/scripting/include/left4dhooks_anim.inc",
+      "sha256": "2b44013ba18bf2c2ed9f5496e115b538196f6d12ee42a1c5c7f1479ae26b72fb"
+    },
+    "left4dhooks_lux_library.inc": {
+      "url": "https://raw.githubusercontent.com/SirPlease/L4D2-Competitive-Rework/f8df6a1338ca9f11535284a7a1da312266d032ba/addons/sourcemod/scripting/include/left4dhooks_lux_library.inc",
+      "sha256": "e64ae6c6564c7ddc4ed99575665af6c8a4d15a207be0d9f85d31f2c2f292fdd2"
+    },
+    "left4dhooks_silver.inc": {
+      "url": "https://raw.githubusercontent.com/SirPlease/L4D2-Competitive-Rework/f8df6a1338ca9f11535284a7a1da312266d032ba/addons/sourcemod/scripting/include/left4dhooks_silver.inc",
+      "sha256": "9ab79a9a7c24fb73f3cdb4fea61ebfb81bcf340cf2306402a08675bba494a283"
+    },
+    "left4dhooks_stocks.inc": {
+      "url": "https://raw.githubusercontent.com/SirPlease/L4D2-Competitive-Rework/f8df6a1338ca9f11535284a7a1da312266d032ba/addons/sourcemod/scripting/include/left4dhooks_stocks.inc",
+      "sha256": "4434f5c721628a3fa5d97b6cec31cd3460e8c4704d3c2c7ab38086ee3d25b0eb"
+    },
+    "steamworks.inc": {
+      "url": "https://raw.githubusercontent.com/AoC-Gamers/SteamWorks/6a427c851d1a60ac733405927252531a9f9e840d/addons/sourcemod/scripting/include/steamworks.inc",
+      "sha256": "55d5c2a8dad08dac71113046787a039813b3dac87d68162a04b3c6869a33bbab"
+    },
+    "l4d2_changelevel.inc": {
+      "url": "https://raw.githubusercontent.com/AoC-Gamers/L4D2-Mission-Manager/a3b4e92416f619d10dca87dfc3a17f0e2d720cee/addons/sourcemod/scripting/include/l4d2_changelevel.inc",
+      "sha256": "d4975c55880b6cd195b975660592e44eb1b08d68d9ad0bef64ecd68a6bda8bbb"
+    }
+  }
+}

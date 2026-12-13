@@ -1,0 +1,126 @@
+name: SourceMod
+on:
+  push:
+    branches: [develop, main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: sourcemod-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  SOURCEMOD_VERSION: ${{ vars.SOURCEMOD_VERSION }}
+
+jobs:
+  deps-smx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: make check-sm-version
+      - uses: actions/cache@v5
+        with:
+          path: |
+            deps/sourcemod-linux.tar.gz
+            deps/include
+          key: smx-${{ runner.os }}-${{ env.SOURCEMOD_VERSION }}-${{ hashFiles('scripts/deps/*', 'Makefile') }}
+      - run: make deps-smx
+      - uses: actions/upload-artifact@v6
+        with:
+          name: inputs
+          path: |
+            deps/sourcemod-linux.tar.gz
+            deps/include
+          if-no-files-found: error
+
+  build-smx:
+    needs: deps-smx
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: inputs
+          path: deps
+      - run: make deps-smx
+      - run: make build-smx
+      - uses: actions/upload-artifact@v6
+        with:
+          name: smx
+          path: .build/smx
+          if-no-files-found: error
+
+  package:
+    needs: build-smx
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.identity.outputs.channel }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: smx
+          path: .build/smx
+      - id: identity
+        run: |
+          channel=${GITHUB_SHA:0:7}
+          if [[ $GITHUB_EVENT_NAME == push ]]; then
+            case "$GITHUB_REF" in
+              refs/heads/develop) channel=develop ;;
+              refs/heads/main) channel=latest ;;
+              refs/tags/v*)
+                [[ $GITHUB_REF_NAME =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+                channel=${GITHUB_REF_NAME#v} ;;
+            esac
+          fi
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+      - run: make release
+        env:
+          CHANNEL: ${{ steps.identity.outputs.channel }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: installer
+          path: dist/release/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: package
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: installer
+      - name: Publish verified installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CHANNEL: ${{ needs.package.outputs.channel }}
+        run: |
+          file="l4d2-restart-server-$CHANNEL.zip"
+          test -s "$file"
+          unzip -t "$file"
+          if [[ $GITHUB_REF_TYPE == tag ]]; then
+            gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --generate-notes
+            exit 0
+          fi
+          tag="channel/$CHANNEL"
+          title=${CHANNEL^}
+          flags=(--latest)
+          if [[ $CHANNEL == develop ]]; then flags=(--prerelease --latest=false); fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          printf 'Actualización del canal %s.\n\nUTC %s\n\n[Commit %s](%s/commit/%s)\n\n[CI, intento %s](%s/actions/runs/%s/attempts/%s)\n' \
+            "$title" "$(date -u +%FT%TZ)" "$GITHUB_SHA" "$url" "$GITHUB_SHA" \
+            "$GITHUB_RUN_ATTEMPT" "$url" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$tag" -f sha="$GITHUB_SHA" -F force=true
+            gh release edit "$tag" --notes-file notes.md "${flags[@]}"
+          else
+            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "$title" --notes-file notes.md "${flags[@]}"
+          fi
