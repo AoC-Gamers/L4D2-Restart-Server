@@ -28,9 +28,10 @@ no incluye estas dependencias.
   proporciona los includes de Left 4 DHooks y Confogl.
 - [L4D2 Mission Manager](https://github.com/AoC-Gamers/L4D2-Mission-Manager)
   2.0.0 proporciona una copia de `l4d2_changelevel.inc` de LuxLuma.
-- `make deps-smx` descarga el [include oficial de L4D2 Hibernation Manager](https://github.com/AoC-Gamers/L4D2-Hibernation-Manager/blob/fe2834f6ecc264b7da280dde07928f33dda97717/addons/sourcemod/scripting/include/l4d2_hibernation.inc)
-  en `deps/include/` y verifica su SHA-256. El include es necesario para
-  compilar. La extensión sigue siendo opcional en el servidor.
+- `make deps-smx` descarga el [include oficial de L4D2 Hibernation Manager](https://github.com/AoC-Gamers/L4D2-Hibernation-Manager/blob/main/addons/sourcemod/scripting/include/l4d2_hibernation.inc)
+  desde `main` a `deps/include/`. El lock registra el commit verificado y
+  el SHA-256 autorizado. Si el contenido cambia, la descarga se rechaza
+  hasta actualizar el lock. La extensión sigue siendo opcional en el servidor.
 - Accelerator se detecta en ejecución sin un include.
 
 Las versiones mínimas compatibles no se han verificado. Al actualizar una
