@@ -10,7 +10,11 @@ terminar escrituras pendientes.
 - Servidor dedicado de Left 4 Dead 2 con [Metamod:Source](https://www.metamodsource.net/)
   y [SourceMod](https://www.sourcemod.net/). El plugin se compila con SourceMod
   1.12.0.7255.
-- **Regex**, extensión incluida en SourceMod, para identificar Accelerator.
+- **[Left 4 DHooks](https://github.com/SilvDev/Left4DHooks)** con su gamedata
+  para L4D2. Desde la versión 2.14 es obligatorio cargar `left4dhooks.smx`
+  aunque desactives la liberación de reservas con `sm_restartsv_unreserve 0`.
+- **Regex**, **SDKHooks** y **SDKTools**, extensiones incluidas en SourceMod.
+  El plugin usa Regex para identificar Accelerator.
 - **[SteamWorks de AoC-Gamers](https://github.com/AoC-Gamers/SteamWorks)**,
   extensión requerida para recibir las solicitudes de reinicio de Steam.
   Instala el paquete de [Latest](https://github.com/AoC-Gamers/SteamWorks/releases/tag/channel/latest)
@@ -18,15 +22,14 @@ terminar escrituras pendientes.
   correspondiente al servidor. Sigue la [guía de SteamWorks](https://github.com/AoC-Gamers/SteamWorks/blob/main/docs/installation/README.md).
   El ZIP de Restart Server no incluye esta extensión.
 
-Comprueba con `sm exts list` que Regex y SteamWorks estén cargadas.
-Para ejecutar el plugin basta con los binarios de las extensiones. El SDK
+Comprueba con `sm plugins list` que Left 4 DHooks esté activo y con `sm exts list` que las extensiones estén cargadas.
+El SDK
 de Steamworks solo se necesita si compilas la propia extensión SteamWorks.
 
 ### Integraciones opcionales
 
 | Componente | Función |
 | --- | --- |
-| Left 4 DHooks | Permite consultar y liberar la reserva de lobby del último jugador. |
 | L4D2 ChangeLevel | Recarga el mapa tras liberar la reserva. Si falta, se usa `ForceChangeLevel`. |
 | Confogl | Permite evaluar un reinicio al terminar el modo competitivo. |
 | L4D2 Hibernation Manager | Permite aplazar la hibernación durante operaciones pendientes. Sin la extensión, el plugin mantiene el servidor despierto. |
@@ -55,7 +58,7 @@ pueda volver a iniciar el proceso.
 | `sm_restartsv_delay` | 5 | Segundos de gracia. |
 | `sm_restartsv_max_wait` | 15 | Plazo total compartido, incluida la gracia. |
 | `sm_restartsv_pluginend` | 1 | Evalúa el reinicio al descargar el plugin. |
-| `sm_restartsv_unreserve` | 1 | Con Left 4 DHooks, libera la reserva si sigue vacía. |
+| `sm_restartsv_unreserve` | 1 | Libera la reserva si el servidor sigue vacío. |
 | `sm_restartsv_unreserve_reload` | 1 | Recarga el mapa tras liberar la reserva si no hay cierre pendiente. |
 
 La API se encuentra en `addons/sourcemod/scripting/include/l4d2_restart_sv.inc`.

@@ -9,8 +9,9 @@
 #include <l4d2_hibernation>
 #define REQUIRE_EXTENSIONS
 
-#undef REQUIRE_PLUGIN
 #include <left4dhooks>
+
+#undef REQUIRE_PLUGIN
 #include <l4d2_changelevel>
 #include <confogl>
 #include <steamworks>
@@ -20,7 +21,7 @@
 			G L O B A L   V A R S
 *****************************************************************/
 
-#define PLUGIN_VERSION "2.13"
+#define PLUGIN_VERSION "2.14"
 #define L4D2_RESTART_SCHEDULED_FORWARD "L4D2Restart_OnServerRestartScheduled"
 #define L4D2_RESTART_PREPARE_FORWARD "L4D2Restart_OnPrepare"
 #define RESTART_ID_LENGTH 48
@@ -38,7 +39,6 @@ enum struct PluginRuntimeState
 {
 	bool lateLoad;
 	bool hasChangeLevel;
-	bool hasLeft4DHooks;
 	bool hasHibernation;
 }
 
@@ -144,16 +144,12 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int errorMa
 
 public void OnAllPluginsLoaded()
 {
-	g_Runtime.hasLeft4DHooks = LibraryExists("left4dhooks");
 	g_Runtime.hasChangeLevel = LibraryExists("l4d2_changelevel");
 	g_Runtime.hasHibernation = LibraryExists(L4D2_HIBERNATION_LIBRARY);
 }
 
 public void OnLibraryRemoved(const char[] library)
 {
-	if (StrEqual(library, "left4dhooks"))
-		g_Runtime.hasLeft4DHooks = false;
-
 	if (StrEqual(library, "l4d2_changelevel"))
 		g_Runtime.hasChangeLevel = false;
 
@@ -166,9 +162,6 @@ public void OnLibraryRemoved(const char[] library)
 
 public void OnLibraryAdded(const char[] library)
 {
-	if (StrEqual(library, "left4dhooks"))
-		g_Runtime.hasLeft4DHooks = true;
-
 	if (StrEqual(library, "l4d2_changelevel"))
 		g_Runtime.hasChangeLevel = true;
 
@@ -240,7 +233,6 @@ public void OnPluginStart()
 		return;
 
 	g_Runtime.hasChangeLevel = LibraryExists("l4d2_changelevel");
-	g_Runtime.hasLeft4DHooks = LibraryExists("left4dhooks");
 	vRefreshPlayerCounts();
 	vInitializeMapChangeTimer();
 }
@@ -534,7 +526,7 @@ public void OnClientConnected(int client)
 
 public void OnClientDisconnect(int client)
 {
-	if (!g_cvUnreserve.BoolValue || !g_Runtime.hasLeft4DHooks || IsFakeClient(client))
+	if (!g_cvUnreserve.BoolValue || IsFakeClient(client))
 		return;
 
 	vRefreshPlayerCounts(client);
@@ -741,7 +733,7 @@ bool bCommitEmptyRestart(StopSignal signal)
 
 bool bReleaseLobbyReservation(const char[] expectedCookie)
 {
-	if (!g_Runtime.hasLeft4DHooks || !L4D_LobbyIsReserved())
+	if (!L4D_LobbyIsReserved())
 		return false;
 
 	char reservation[64];

@@ -192,7 +192,7 @@ int main() {
 #include <initializer_list>
 enum Action { Plugin_Continue, Plugin_Handled };
 struct {
-    bool hasLeft4DHooks, hasChangeLevel, hasHibernation;
+    bool hasChangeLevel, hasHibernation;
 } g_Runtime;
 constexpr char L4D2_HIBERNATION_LIBRARY[] = "l4d2_hibernation";
 struct ConVar {
@@ -278,7 +278,6 @@ const int MaxClients = 10, TIMER_FLAG_NO_MAPCHANGE = 2, L4D2RestartReason_EmptyA
 Handle g_hUnreserveTimer, g_hChangeMapTimer, g_hAutomaticGrace;
 float g_fChangeMapGraceEnd;
 int humans, g_iConnectedHumanPlayers, g_iChangeMapTimer, releases, reloads, restarts;
-struct { bool hasLeft4DHooks = true; } g_Runtime;
 bool g_bShutdown, failedRelease, g_bChangeMap, g_bSkipFirstEmptyRestart, g_bReleasingLobbyReservation;
 char g_sUnreserveCookie[64];
 const char* cookie = "";
