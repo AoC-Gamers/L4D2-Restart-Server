@@ -39,6 +39,10 @@
     "l4d2_changelevel.inc": {
       "url": "https://raw.githubusercontent.com/AoC-Gamers/L4D2-Mission-Manager/a3b4e92416f619d10dca87dfc3a17f0e2d720cee/addons/sourcemod/scripting/include/l4d2_changelevel.inc",
       "sha256": "d4975c55880b6cd195b975660592e44eb1b08d68d9ad0bef64ecd68a6bda8bbb"
+    },
+    "l4d2_hibernation.inc": {
+      "url": "https://raw.githubusercontent.com/AoC-Gamers/L4D2-Hibernation-Manager/fe2834f6ecc264b7da280dde07928f33dda97717/addons/sourcemod/scripting/include/l4d2_hibernation.inc",
+      "sha256": "5dbbae69bda29fc81e6667728304d9d1d94f734f5fff4a05f73ea7a9da0ef6b5"
     }
   }
 }

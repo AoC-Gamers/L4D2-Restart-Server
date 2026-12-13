@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Desarrollo
+
+- La compilación usa el include oficial de L4D2 Hibernation Manager en lugar
+  de las declaraciones locales. La extensión sigue siendo opcional.
+
 ## [2.14] - 2026-12-13
 
 ### Cambiado
